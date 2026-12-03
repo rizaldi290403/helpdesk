@@ -1,63 +1,398 @@
-<<<<<<< HEAD
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# IT Helpdesk
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem Informasi IT Helpdesk untuk membantu perusahaan mengelola pelaporan kendala IT, pemeriksaan perangkat komputer, inventaris aset, serta pemeliharaan perangkat secara terstruktur.
 
-## About Laravel
+## 1. Tentang Aplikasi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+IT Helpdesk merupakan aplikasi berbasis web yang digunakan untuk mendukung operasional tim IT dalam menerima laporan kendala, melakukan pemeriksaan rutin perangkat kerja, mengelola aset IT, dan mencatat aktivitas pemeliharaan perangkat.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Aplikasi ini menyediakan akses pelaporan kendala tanpa login serta dashboard internal berdasarkan hak akses pengguna.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 2. Teknologi yang Digunakan
 
-## Learning Laravel
+| Teknologi | Keterangan |
+|---|---|
+| Laravel 13 | Backend framework |
+| PHP 8.2+ | Bahasa pemrograman |
+| MySQL | Database |
+| Tailwind CSS | Styling antarmuka |
+| JavaScript | Interaksi frontend |
+| Laravel Reverb | Realtime notification |
+| Laravel Echo | Realtime event listener |
+| Vite | Asset bundler |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 3. Hak Akses Pengguna
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Aplikasi memiliki beberapa jenis role:
 
-## Laravel Sponsors
+| Role | Hak Akses |
+|---|---|
+| Admin | Mengelola user, agen, aset, dan jadwal preventive maintenance |
+| IT | Mengelola tiket, Daily Check, dan aktivitas pemeriksaan IT |
+| Supervisor | Melihat dashboard dan laporan Daily Check |
+| User | Mengakses dashboard dan melihat tiket miliknya |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Hak akses diterapkan menggunakan Laravel Authentication dan Authorization (Gates).
 
-### Premium Partners
+## 4. Fitur Utama
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 4.1. Pelaporan Tiket IT
 
-## Contributing
+Fitur untuk mencatat kendala perangkat maupun layanan IT.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Fitur:
+- Pelaporan kendala tanpa login melalui halaman Lapor IT.
+- Input nama pelapor dan keterangan kendala.
+- Nomor tiket otomatis.
+- Kategori dan prioritas tiket.
+- Status tiket: Open, In Progress, Resolved.
+- Pengambilan tiket oleh tim IT.
+- Pencatatan solusi atau tindakan penyelesaian.
+- Riwayat penanganan tiket.
+- Export laporan tiket ke Excel.
+- Notifikasi realtime untuk tim IT.
 
-## Code of Conduct
+Halaman publik:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+`/lapor-it`
 
-## Security Vulnerabilities
+Halaman utama aplikasi:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+`/`
 
-## License
+### 4.2. Dashboard
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-=======
-# helpdesk
->>>>>>> ece9211892fe3e9f8c8a4241aed14cb470e16848
+Dashboard menampilkan informasi operasional sesuai role pengguna.
+
+Informasi yang tersedia meliputi:
+- Statistik tiket.
+- Jumlah tiket terbuka.
+- Jumlah tiket sedang diproses.
+- Jumlah tiket selesai.
+- Monitoring pemeriksaan perangkat agen.
+- Informasi perangkat yang bermasalah.
+- Ringkasan aktivitas IT.
+
+### 4.3. Daily Check IT
+
+Fitur pemeriksaan kondisi komputer agen yang dilakukan oleh tim IT setiap pagi.
+
+Ketentuan pemeriksaan:
+- Terdapat 15 agen telemarketing.
+- Pemeriksaan dilakukan maksimal terhadap 5 agen setiap hari.
+- IT memilih agen yang diperiksa.
+- Status pemeriksaan berupa OK atau Bermasalah.
+- Jika bermasalah, IT dapat menambahkan catatan kerusakan.
+- Jika jumlah agen yang diperiksa kurang dari 5, IT wajib memberikan keterangan atau alasan.
+
+Informasi yang ditampilkan:
+- Nama agen.
+- Extension.
+- Kubikal.
+- Kondisi perangkat.
+- Catatan kerusakan.
+- Pemeriksa.
+
+Fitur tambahan:
+- Kalender pemeriksaan bulanan.
+- Penanda tanggal berdasarkan kelengkapan pemeriksaan.
+- Riwayat pemeriksaan berdasarkan tanggal.
+- Laporan yang dapat dilihat Admin, Supervisor, dan IT.
+
+### 4.4. Manajemen Agen
+
+Fitur untuk mengelola data agen telemarketing.
+
+Informasi agen:
+- Nama agen.
+- Extension.
+- Kubikal.
+- Status aktif atau tidak aktif.
+
+Data agen digunakan dalam proses Daily Check dan pengelolaan aset.
+
+### 4.5. Manajemen Aset IT
+
+Fitur untuk mengelola inventaris perangkat IT perusahaan.
+
+Informasi aset:
+- Kode aset.
+- Nama aset.
+- Kategori.
+- Merek.
+- Model.
+- Nomor seri.
+- Tanggal pembelian.
+- Lokasi.
+- Agen pengguna.
+- Status aset.
+- Catatan tambahan.
+
+Kategori aset meliputi PC, Laptop, Printer, Monitor, Headset, Keyboard, Mouse, Network, dan Lainnya.
+
+Status aset:
+- Active.
+- Maintenance.
+- Damaged.
+- Retired.
+
+### 4.6. Riwayat Maintenance
+
+Fitur pencatatan perbaikan perangkat ketika terjadi kerusakan.
+
+Informasi yang dicatat:
+- Tanggal laporan.
+- Nama pekerjaan.
+- Deskripsi masalah.
+- Tindakan perbaikan.
+- Teknisi yang menangani.
+- Biaya perbaikan.
+- Status pengerjaan.
+- Tanggal penyelesaian.
+- Catatan tambahan.
+
+Status maintenance:
+- Pending.
+- In Progress.
+- Completed.
+
+Status aset disesuaikan dengan kondisi maintenance:
+- Maintenance sedang dikerjakan → aset berstatus Maintenance.
+- Maintenance menunggu penanganan → aset berstatus Damaged.
+- Maintenance selesai → aset kembali Active.
+- Aset Retired tidak diubah otomatis oleh proses sinkronisasi maintenance.
+
+### 4.7. Preventive Maintenance
+
+Fitur untuk menjadwalkan pemeliharaan perangkat secara berkala sebelum terjadi kerusakan.
+
+Fitur:
+- Memilih aset yang akan diperiksa.
+- Menentukan tanggal jadwal.
+- Menentukan frekuensi pemeliharaan.
+- Menentukan teknisi.
+- Mengisi deskripsi pemeriksaan.
+- Mencatat hasil pemeriksaan.
+- Memperbarui status jadwal.
+
+Pilihan frekuensi:
+- Monthly.
+- Quarterly.
+- Semi Annual.
+- Annual.
+
+Status jadwal:
+- Scheduled.
+- In Progress.
+- Completed.
+- Postponed.
+
+## 5. Struktur Database
+
+Tabel utama yang digunakan dalam aplikasi:
+
+| Tabel | Fungsi |
+|---|---|
+| users | Data pengguna dan role |
+| tickets | Data laporan kendala IT |
+| agents | Data agen telemarketing |
+| daily_checks | Data pemeriksaan harian agen |
+| daily_check_reports | Ringkasan laporan Daily Check |
+| assets | Data inventaris aset IT |
+| asset_maintenances | Riwayat perbaikan aset |
+| preventive_maintenances | Jadwal pemeliharaan preventif |
+
+Relasi utama:
+- User dapat memiliki tiket yang dilaporkan.
+- User dapat menangani tiket.
+- Agent memiliki data Daily Check.
+- Agent dapat memiliki aset.
+- Asset memiliki riwayat maintenance.
+- Asset memiliki jadwal preventive maintenance.
+- User dapat ditugaskan sebagai teknisi maintenance.
+
+## 6. Instalasi Aplikasi
+
+### Persyaratan
+
+Pastikan perangkat sudah memiliki:
+- PHP 8.2 atau lebih baru.
+- Composer.
+- Node.js dan NPM.
+- MySQL.
+- Git.
+
+### Langkah Instalasi
+
+Clone repository:
+
+```bash
+git clone <URL-REPOSITORY>
+cd ticketing
+```
+
+Install dependency PHP:
+
+```bash
+composer install
+```
+
+Install dependency frontend:
+
+```bash
+npm install
+```
+
+Salin konfigurasi environment:
+
+```bash
+cp .env.example .env
+```
+
+Generate application key:
+
+```bash
+php artisan key:generate
+```
+
+### Konfigurasi Database
+
+Sesuaikan konfigurasi `.env`:
+
+```env
+APP_NAME="IT Helpdesk"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=ticketing
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Buat database MySQL bernama `ticketing`, lalu jalankan:
+
+```bash
+php artisan migrate
+```
+
+### Build Frontend
+
+```bash
+npm run build
+```
+
+### Menjalankan Aplikasi
+
+```bash
+php artisan serve
+```
+
+Akses aplikasi melalui:
+
+`http://localhost:8000`
+
+Untuk pengembangan frontend:
+
+```bash
+npm run dev
+```
+
+## 7. Menjalankan Realtime Notification
+
+Aplikasi menggunakan Laravel Reverb dan Laravel Echo untuk notifikasi realtime.
+
+Pastikan konfigurasi Reverb pada `.env` dan `config/broadcasting.php` sudah sesuai.
+
+Jalankan server Reverb:
+
+```bash
+php artisan reverb:start
+```
+
+Jika menggunakan database queue, jalankan worker:
+
+```bash
+php artisan queue:work
+```
+
+## 8. Perintah Pengembangan
+
+Membersihkan cache aplikasi:
+
+```bash
+php artisan optimize:clear
+```
+
+Membersihkan cache route:
+
+```bash
+php artisan route:clear
+```
+
+Membersihkan cache view:
+
+```bash
+php artisan view:clear
+```
+
+Menyimpan cache view:
+
+```bash
+php artisan view:cache
+```
+
+Melihat daftar route:
+
+```bash
+php artisan route:list
+```
+
+Memeriksa syntax PHP:
+
+```bash
+php -l nama_file.php
+```
+
+## 9. Struktur Direktori Penting
+
+```text
+ticketing/
+├── app/
+│   ├── Events/
+│   ├── Http/
+│   │   └── Controllers/
+│   └── Models/
+├── database/
+│   └── migrations/
+├── resources/
+│   ├── css/
+│   ├── js/
+│   └── views/
+├── routes/
+│   └── web.php
+├── public/
+├── config/
+└── README.md
+```
+
+## 10. Catatan Pengembangan
+
+Beberapa hal yang perlu diperhatikan:
+- Jangan menyimpan file `.env` ke repository publik.
+- Gunakan akun dan password database sesuai lingkungan deployment.
+- Pastikan konfigurasi timezone menggunakan `Asia/Jakarta`.
+- Pastikan role pengguna sudah sesuai dengan hak akses.
+- Lakukan backup database secara berkala.
+- Untuk deployment production, gunakan `APP_DEBUG=false`.
+- Pastikan layanan Reverb dan queue worker berjalan jika notifikasi realtime digunakan.
+
+---
+
+**IT Helpdesk**  
+Sistem Informasi Pengelolaan Layanan dan Infrastruktur IT.
+
+Dikembangkan untuk mendukung operasional Tim IT dalam pengelolaan tiket, pemeriksaan perangkat, inventaris aset, dan pemeliharaan infrastruktur IT.
